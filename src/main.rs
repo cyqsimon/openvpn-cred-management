@@ -96,6 +96,13 @@ fn main() -> color_eyre::Result<()> {
                 only_expired,
                 near_expiry_period,
             } => {
+                assert!(
+                    *only_unexpired as usize
+                        + *only_expired as usize
+                        + near_expiry_period.is_some() as usize
+                        <= 1,
+                    "Clap should enforce mutual exclusivity"
+                );
                 if *only_unexpired {
                     list_unexpired_users(config_dir, &config, profile).wrap_err_with(|| {
                         format!(r#"Failed to list unexpired users of profile "{profile_name}""#)

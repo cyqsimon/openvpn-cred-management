@@ -91,11 +91,11 @@ pub enum UserAction {
     #[command(visible_alias = "ls")]
     List {
         /// Only show unexpired certificates.
-        #[arg(short = 'u', long = "unexpired")]
+        #[arg(short = 'u', long = "unexpired", group = "expiry-filter")]
         only_unexpired: bool,
 
         /// Only show expired certificates.
-        #[arg(short = 'e', long = "expired", conflicts_with_all = ["only_unexpired", "near_expiry_period"])]
+        #[arg(short = 'e', long = "expired", group = "expiry-filter")]
         only_expired: bool,
 
         /// Only show certificates that are a within a specific duration until their expiry.
@@ -103,7 +103,8 @@ pub enum UserAction {
             short = 'n',
             long = "near-expiry",
             value_name = "DURATION",
-            value_parser = humantime_parse_duration
+            value_parser = humantime_parse_duration,
+            group = "expiry-filter",
         )]
         near_expiry_period: Option<Duration>,
     },
