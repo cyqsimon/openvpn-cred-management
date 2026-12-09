@@ -9,7 +9,9 @@ use xshell::{cmd, Shell};
 use crate::cli::Action;
 
 /// A validated username.
-#[derive(Clone, Debug, derive_more::Deref, derive_more::Display, Eq, PartialEq)]
+#[derive(
+    Clone, Debug, derive_more::Deref, derive_more::Display, Eq, PartialEq, Ord, PartialOrd,
+)]
 pub struct Username(String);
 impl FromStr for Username {
     type Err = color_eyre::Report;

@@ -162,6 +162,8 @@ pub fn get_users_partitioned_by_expiry(
 
             Some((name, expiry))
         })
+        // IMPRV: https://github.com/rust-lang/rust/issues/34162
+        .sorted_by_key(|(name, _)| name.clone())
         .partition_map::<Vec<_>, Vec<_>, _, _, _>(|(name, expiry)| {
             if expiry < partition_point {
                 Either::Left(name)
