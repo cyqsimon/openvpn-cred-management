@@ -17,7 +17,7 @@ use log::info;
 use temp_dir::TempDir;
 use xshell::{cmd, Shell};
 use zip::ZipWriter;
-use zip_extensions::ZipWriterExtensions;
+use zip_extensions::zip_writer_extensions::ZipWriterExtensions;
 
 use crate::{
     action::shared::{
@@ -407,7 +407,7 @@ pub fn package(
             File::create_new(&output_path)
         }
         .wrap_err_with(|| format!(r#"Failed to create {output_path:?} for output"#))?;
-        let zip_writer = ZipWriter::new(zip_file);
+        let mut zip_writer = ZipWriter::new(zip_file);
         zip_writer
             .create_from_directory(&pkg_dir)
             .wrap_err_with(|| format!(r#"Failed while writing into "{archive_name}""#))?;
